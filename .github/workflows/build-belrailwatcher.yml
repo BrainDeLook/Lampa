@@ -11,10 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack project
+      - name: Reconstruct project archive
         run: |
+          cat brw.part.00 brw.part.01 brw.part.02 brw.part.03 brw.part.04 | base64 -d > source.zip
+          unzip -t source.zip
           mkdir project
-          unzip -q BelRailWatcher-v0.4-reviewed-source.zip -d project
+          unzip -q source.zip -d project
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
