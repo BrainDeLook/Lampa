@@ -1,7 +1,7 @@
 name: Build BelRailWatcher APK
 
 on:
-  push:
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -35,8 +35,6 @@ jobs:
 
       - name: Build debug APK
         working-directory: project/BelRailWatcher
-        env:
-          RW_USER_KEY: ${{ secrets.RW_USER_KEY }}
         run: gradle --no-daemon --stacktrace testDebugUnitTest assembleDebug
 
       - name: Copy APK
